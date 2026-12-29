@@ -1,7 +1,8 @@
-version: '3.8'
 services:
   api-server:
-    build: ./api-server
+    build:
+      context: .
+      dockerfile: api-server/Dockerfile
     ports:
       - "3001:3001"
     environment:
@@ -74,7 +75,9 @@ services:
       - app-network
     
   log-producer:
-    build: ./log-producer
+    build:
+      context: .
+      dockerfile: log-producer/Dockerfile
     ports:
       - "3002:3002"
     environment:
@@ -87,7 +90,9 @@ services:
       - app-network
     
   load-generator:
-    build: ./load-generator
+    build:
+      context: .
+      dockerfile: load-generator/Dockerfile
     environment:
       - API_URL=http://api-server:3001
       - REQUEST_INTERVAL_MS=500
@@ -98,7 +103,9 @@ services:
       - app-network
     
   log-consumer:
-    build: ./log-consumer
+    build:
+      context: .
+      dockerfile: log-consumer/Dockerfile
     ports:
       - "3003:3003"
     environment:
