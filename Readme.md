@@ -4,7 +4,7 @@ A comprehensive real-time logging and monitoring system for API services using K
 
 ## Project Overview
 
-This project implements a full-featured log analytics platform that collects, processes, and visualizes API log data in real-time. The system includes:
+This Java implementation collects, processes, and visualizes API log data in real-time using Spring Boot microservices. The system includes:
 
 - A REST API server with multiple endpoints and varying response patterns
 - A Kafka-based log ingestion pipeline
@@ -22,14 +22,14 @@ The system follows this data flow:
 ## Components
 
 ### API Server
-- Express.js-based REST API with multiple endpoints
+- Spring Boot REST API with multiple endpoints
 - Simulated response times and error rates
 - Custom logging middleware
 
 ### Log Producer
 - Captures logs from the API server
 - Categorizes logs by type (request, error, performance)
-- Sends logs to appropriate Kafka topics
+- Sends logs to appropriate Kafka topics using Spring Kafka
 
 ### Kafka Message Broker
 - Decouples log generation from processing
@@ -38,7 +38,7 @@ The system follows this data flow:
 
 ### Log Consumer
 - Processes logs from Kafka topics
-- Converts logs to Prometheus metrics
+- Converts logs to Prometheus metrics with Micrometer
 - Sends log data to Loki for storage
 
 ### Monitoring Stack
@@ -70,7 +70,7 @@ cd log-analytics-platform
 
 2. Start all services using Docker Compose:
 ```bash
-docker-compose up -d
+docker-compose up --build -d
 ```
 
 3. Access the interfaces:
@@ -79,7 +79,24 @@ docker-compose up -d
    - Prometheus: http://localhost:9090
    - Kafka UI: http://localhost:8080
 
-## Development
+## Java Development
+
+The application uses Java 21 and Gradle.
+
+Build and run all tests:
+
+```bash
+./gradlew.bat test
+```
+
+Run an individual service:
+
+```bash
+./gradlew.bat :api-server:bootRun
+./gradlew.bat :log-producer:bootRun
+./gradlew.bat :log-consumer:bootRun
+./gradlew.bat :load-generator:bootRun
+```
 
 ### Project Structure
 ```
@@ -98,7 +115,7 @@ log-analytics-platform/
 
 ### Adding New Endpoints
 
-To add new API endpoints, modify the `api-server/index.js` file and add your routes.
+To add new API endpoints, modify `ApiController.java` in `api-server/src/main/java/com/loganalytics/api/controller/`.
 
 ### Customizing Dashboards
 
@@ -106,11 +123,14 @@ Grafana dashboards can be modified through the UI at http://localhost:3000 or by
 
 ## Technology Stack
 
-- **Backend**: Node.js, Express
+- **Backend**: Java 21, Spring Boot 3
+- **Messaging Client**: Spring Kafka
 - **Messaging**: Apache Kafka
-- **Databases**: Prometheus, Loki
+- **Metrics**: Micrometer, Prometheus
+- **Logging**: Loki
 - **Visualization**: Grafana
-- **Containerization**: Docker
+- **Build**: Gradle
+- **Containerization**: Docker and Docker Compose
 
 ## License
 
