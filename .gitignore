@@ -17,3 +17,8 @@ data/
 .vscode/
 *.swp
 *.swo
+.gradle/
+build/
+*/build/
+out/
+*.iml

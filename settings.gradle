@@ -1,0 +1,6 @@
+rootProject.name = 'log-analytics-platform'
+
+include 'api-server'
+include 'log-producer'
+include 'log-consumer'
+include 'load-generator'
