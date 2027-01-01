@@ -1,7 +1,0 @@
-spring:
-  main:
-    web-application-type: none
-
-app:
-  api-url: ${API_URL:http://api-server:3001}
-  request-interval-ms: ${REQUEST_INTERVAL_MS:500}
